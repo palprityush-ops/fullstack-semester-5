@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Pulse</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:0;
+            background:#f4f4f4;
+        }
+
+        header{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .layout{
+            display:flex;
+        }
+
+        nav{
+            width:220px;
+            background:#333;
+            min-height:400px;
+        }
+
+        nav ul{
+            list-style:none;
+            padding:0;
+        }
+
+        nav li{
+            padding:15px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+        }
+
+        nav a:hover{
+            color:#00bfff;
+        }
+
+        main{
+            flex:1;
+            padding:20px;
+        }
+
+        .news{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        article{
+            background:#eee;
+            padding:15px;
+            margin:15px 0;
+            border-radius:8px;
+        }
+
+        .sidebar{
+            background:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:10px;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        .card{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0px 3px 8px gray;
+        }
+
+        .icon{
+            margin-right:8px;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1><i class="fa-solid fa-newspaper"></i> Daily Pulse</h1>
+    <p>Stay updated with the latest news and trends.</p>
+
+    <button>
+        <i class="fa-solid fa-magnifying-glass"></i> Search News
+    </button>
+</header>
+
+
+<div class="layout">
+
+<nav>
+    <ul>
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-house icon"></i>Home
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-user icon"></i>About
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-phone icon"></i>Contact
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-fire icon"></i>Trending
+            </a>
+        </li>
+
+    </ul>
+</nav>
+
+
+<main>
+
+<section class="news">
+
+<h2>
+<i class="fa-solid fa-bolt"></i>
+Latest News
+</h2>
+
+
+<article>
+<h3>AI Technology Revolution</h3>
+<p>
+Artificial Intelligence is changing the future of technology.
+</p>
+</article>
+
+
+<article>
+<h3>Sports Update</h3>
+<p>
+Latest sports news and match updates.
+</p>
+</article>
+
+
+<article>
+<h3>Business Trends</h3>
+<p>
+New startups and business ideas are growing rapidly.
+</p>
+</article>
+
+
+</section>
+
+
+<aside class="sidebar">
+
+<h2>
+<i class="fa-solid fa-link"></i>
+Sidebar
+</h2>
+
+<p>
+Additional information, trending topics and useful links.
+</p>
+
+</aside>
+
+
+</main>
+
+</div>
+
+
+<div class="container">
+
+<div class="card">
+
+<h2>
+<i class="fa-solid fa-star"></i>
+Featured Story
+</h2>
+
+<p>
+This is a highlighted news story card with modern design.
+</p>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<p>
+<i class="fa-solid fa-copyright"></i>
+2026 Daily Pulse | All Rights Reserved
+</p>
+
+</footer>
+
+
+</body>
+</html>

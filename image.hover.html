@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animated Container</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 250px;
+            height: 150px;
+
+            background: rgb(242, 7, 7);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Image ko container ke andar rakhega */
+            overflow: hidden;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+
+            animation: moveAndResize 100s infinite alternate ease-in-out;
+        }
+
+        .container img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform 0.5s ease;
+        }
+
+        /* Image hover par badi hogi */
+        .container img:hover {
+            transform: scale(1.3);
+        }
+
+        @keyframes moveAndResize {
+
+            0% {
+                transform: translateX(0) scale(1);
+            }
+
+            50% {
+                transform: translateX(1500px) scale(1.3);
+            }
+
+            100% {
+                transform: translateX(-1500px) scale(0.8);
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img src="image3.jpg" alt="Image">
+
+    </div>
+
+</body>
+</html>

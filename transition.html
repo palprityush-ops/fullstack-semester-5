@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resizable Form</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f1f3f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            position: relative;
+
+            width: 600px;
+            min-width: 300px;
+            max-width: 90vw;
+
+            margin: 50px auto;
+            padding: 30px;
+
+            background: white;
+        }
+
+        /* DRAG LINE */
+        .resize-line {
+            position: absolute;
+
+            right: -5px;
+            top: 0;
+
+            width: 10px;
+            height: 100%;
+
+            cursor: ew-resize;
+        }
+
+        .resize-line:hover {
+            background: #1a73e8;
+        }
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+
+            background: #1a73e8;
+            color: white;
+
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container" id="form">
+
+        <div class="resize-line" id="resizeLine"></div>
+
+        <h1>Registration Form</h1>
+
+        <form autocomplete="on">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text"
+                           autocomplete="given-name">
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text"
+                           autocomplete="family-name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email"
+                           autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel"
+                           autocomplete="tel">
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date"
+                           autocomplete="bday">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+
+                    <select>
+                        <option>Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Address</label>
+
+                    <textarea
+                        autocomplete="street-address">
+                    </textarea>
+                </div>
+
+            </div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+        const form = document.getElementById("form");
+        const resizeLine = document.getElementById("resizeLine");
+
+        let resizing = false;
+
+        resizeLine.addEventListener("mousedown", function () {
+            resizing = true;
+        });
+
+        document.addEventListener("mousemove", function (e) {
+
+            if (!resizing) return;
+
+            const newWidth = e.clientX - form.getBoundingClientRect().left;
+
+            if (newWidth >= 300 && newWidth <= window.innerWidth * 0.9) {
+                form.style.width = newWidth + "px";
+            }
+
+        });
+
+        document.addEventListener("mouseup", function () {
+            resizing = false;
+        });
+
+    </script>
+
+</body>
+</html>
